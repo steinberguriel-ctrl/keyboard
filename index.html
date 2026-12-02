@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="he">
+
+<head>
+  <meta name="google-site-verification" content="RUDz7Bww7POX2jM138EH3Zqku1PMIZl1ukC01-YtzU0" />
+  <meta charset="UTF-8">
+  <title>ממיר עברית ↔ אנגלית</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --page-bg: #f0f0f0;
+      --card-bg: #ffffff;
+      --accent: #1f6feb;
+      --accent-dark: #0f4fb8;
+      --text-main: #1f2937;
+      --text-soft: #6b7280;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      direction: rtl;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+    }
+
+    .page-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 24px;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    .side-ads {
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .ad-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(31, 111, 235, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ad-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18);
+    }
+
+    .ad-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      background: #dbeafe;
+    }
+
+    .ad-content {
+      padding: 14px;
+      text-align: right;
+    }
+
+    .ad-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .ad-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .ad-text {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .ad-cta {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .ad-count {
+      display: block;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .container {
+      flex: 1;
+      max-width: 400px;
+      margin: auto;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .startup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 24px;
+      background-image: linear-gradient(to top, rgba(5, 12, 28, 0.66), rgba(5, 12, 28, 0.2)), url("מסך טעינה.png");
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .startup-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .startup-status {
+      min-width: 220px;
+      max-width: 360px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(10, 19, 44, 0.72);
+      color: #fff;
+      font-weight: bold;
+      backdrop-filter: blur(3px);
+    }
+
+    .startup-status p {
+      margin: 0;
+    }
+
+    .offline-warning {
+      margin-top: 8px;
+      color: #ffe07c;
+      display: none;
+    }
+
+    .offline-warning.visible {
+      display: block;
+    }
+
+    .network-status-badge {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10000;
+      background: #b91c1c;
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+
+    .network-status-badge.visible {
+      display: inline-block;
+    }
+
+    .switch-tool-btn {
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f766e, #1f6feb);
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .switch-tool-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.3);
+    }
+
+    .switch-tool-btn.active {
+      transform: rotate(180deg);
+    }
+
+    .tool-panel.hidden-panel {
+      display: none;
+    }
+
+    .counter-description {
+      margin-top: 0;
+      color: var(--text-soft);
+    }
+
+    .user-greeting {
+      margin: 20px 0 14px;
+      font-size: 32px;
+      color: #0f4fb8;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    #changeNameBtn {
+      background: #1f6feb;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-top: 10px;
+      transition: background 0.2s ease;
+    }
+
+    #changeNameBtn:hover {
+      background: #0f4fb8;
+    }
+
+    .counter-textarea {
+      min-height: 220px;
+      resize: vertical;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    .counter-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .counter-stat {
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: right;
+    }
+
+    .counter-stat .label {
+      display: block;
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .counter-stat strong {
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .counter-clear-btn {
+      background: #0f766e;
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font: inherit;
+    }
+
+    .counter-clear-btn:hover {
+      background: #115e59;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #directionLabel {
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    #installBtn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .page-layout {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .side-ads {
+        width: 100%;
+        position: static;
+        flex-direction: row;
+      }
+
+      .ad-card {
+        flex: 1;
+      }
+
+      .container {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px;
+      }
+
+      .side-ads {
+        flex-direction: column;
+      }
+
+      .counter-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="startupOverlay" class="startup-overlay hidden" aria-live="polite" aria-label="מסך טעינה">
+    <div class="startup-status">
+      <p id="startupText">טוען את האפליקציה…</p>
+      <p id="offlineWarning" class="offline-warning">⚠ אין אינטרנט</p>
+    </div>
+  </div>
+
+  <div id="networkStatusBadge" class="network-status-badge" role="status" aria-live="polite">⚠ אין אינטרנט</div>
+
+  <div id="userGreeting" class="user-greeting" aria-live="polite"></div>
+
+  <div class="page-layout">
+    <aside class="side-ads" id="leftAds" aria-label="פרסומות למשחקים"></aside>
+
+    <div class="container">
+      <button id="switchToolBtn" class="switch-tool-btn" type="button" aria-label="החלף למצב סופר תווים">
+        ➜
+      </button>
+
+      <section id="converterPanel" class="tool-panel">
+        <h2>ממיר מקלדת עברית ↔ אנגלית</h2>
+        <span id="directionLabel">כיוון: אנגלית → עברית</span>
+        <input type="text" id="inputText" placeholder="הקלד כאן">
+        <textarea id="outputText" rows="4" placeholder="תוצאה" readonly></textarea>
+        <button onclick="toggleDirection()">שנה כיוון</button>
+        <button onclick="copyText()">העתק</button>
+        <button id="changeNameBtn" type="button">שנה שם</button>
+        <button id="installBtn">התקן אפליקציה</button>
+      </section>
+
+      <section id="counterPanel" class="tool-panel hidden-panel" aria-live="polite">
+        <h2>סופר תווים</h2>
+        <p class="counter-description">הקלד/י טקסט בתיבה, והמונה יתעדכן בזמן אמת.</p>
+
+        <label for="textInput">הטקסט שלך:</label>
+        <textarea id="textInput" class="counter-textarea" placeholder="התחל/י לכתוב כאן..."></textarea>
+
+        <div class="counter-stats">
+          <div class="counter-stat">
+            <span class="label">סה&quot;כ תווים</span>
+            <strong id="totalChars">0</strong>
+          </div>
+          <div class="counter-stat">
+            <span class="label">ללא רווחים</span>
+            <strong id="charsNoSpaces">0</strong>
+          </div>
+        </div>
+
+        <button id="clearBtn" class="counter-clear-btn" type="button">נקה טקסט</button>
+      </section>
+    </div>
+
+    <aside class="side-ads" id="rightAds" aria-label="פרסומת למשחק המניות"></aside>
+  </div>
+
+  <script src="ads-config.js"></script>
+  <script>
+    let direction = "enToHe";
+    let deferredPrompt;
+    const adClicksStorageKey = "adClicks";
+    let currentTool = "converter";
+
+    const enToHe = {
+      'a': 'ש', 'b': 'נ', 'c': 'ב', 'd': 'ג', 'e': 'ק', 'f': 'כ',
+      'g': 'ע', 'h': 'י', 'i': 'ן', 'j': 'ח', 'k': 'ל', 'l': 'ך',
+      'm': 'צ', 'n': 'מ', 'o': 'ם', 'p': 'פ', 'q': '/', 'r': 'ר',
+      's': 'ד', 't': 'א', 'u': 'ו', 'v': 'ה', 'w': '\'', 'x': 'ס',
+      'y': 'ט', 'z': 'ז',
+      ',': 'ת', '.': 'ץ', ';': 'ף', '[': ']', ']': '[', '\\': '\\',
+      '1': '1', '2': '2', '3': '3', '4': '4', '5': '5',
+      '6': '6', '7': '7', '8': '8', '9': '9', '0': '0',
+      ' ': ' ', '\n': '\n', '\'': ','
+    };
+
+    const heToEn = {};
+    for (let key in enToHe) {
+      heToEn[enToHe[key]] = key;
+    }
+
+    function getAdClickCounts() {
+      try {
+        return JSON.parse(localStorage.getItem(adClicksStorageKey)) || {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveAdClickCounts(clickCounts) {
+      localStorage.setItem(adClicksStorageKey, JSON.stringify(clickCounts));
+    }
+
+    function updateAdClickDisplays(adId) {
+      const clickCounts = getAdClickCounts();
+      const count = clickCounts[adId] || 0;
+      document.querySelectorAll('[data-ad-id="' + adId + '"] .ad-count').forEach((element) => {
+        element.textContent = 'נלחץ ' + count + ' פעמים';
+      });
+    }
+
+    function recordAdClick(adId) {
+      const clickCounts = getAdClickCounts();
+      clickCounts[adId] = (clickCounts[adId] || 0) + 1;
+      saveAdClickCounts(clickCounts);
+      updateAdClickDisplays(adId);
+    }
+
+    function createAdCard(ad) {
+      const clickCounts = getAdClickCounts();
+      const adCard = document.createElement('a');
+      adCard.className = 'ad-card';
+      adCard.href = ad.href;
+      adCard.target = '_blank';
+      adCard.rel = 'noopener noreferrer';
+      adCard.dataset.adId = ad.id;
+      adCard.innerHTML = [
+        '<img src="' + ad.image + '" alt="' + ad.alt + '">',
+        '<div class="ad-content">',
+        '<span class="ad-label">פרסומת</span>',
+        '<h3 class="ad-title">' + ad.title + '</h3>',
+        '<p class="ad-text">' + ad.text + '</p>',
+        '<span class="ad-cta">' + ad.cta + '</span>',
+        '<span class="ad-count">נלחץ ' + (clickCounts[ad.id] || 0) + ' פעמים</span>',
+        '</div>'
+      ].join('');
+      const adImage = adCard.querySelector('img');
+      if (adImage) {
+        adImage.addEventListener('error', () => {
+          adImage.src = 'icon-192.png';
+        });
+      }
+      adCard.addEventListener('click', (event) => {
+        recordAdClick(ad.id);
+
+        const isExternalLink = /^https?:\/\//i.test(ad.href);
+        if (!isExternalLink) {
+          return;
+        }
+
+        event.preventDefault();
+        const startupText = document.getElementById("startupText");
+        const startupOverlay = document.getElementById("startupOverlay");
+
+        if (startupText) {
+          startupText.textContent = navigator.onLine ? "פותח קישור…" : "אין אינטרנט. בדוק חיבור ונסה שוב.";
+        }
+
+        if (startupOverlay) {
+          startupOverlay.classList.remove("hidden");
+        }
+
+        updateConnectivityStatus();
+
+        if (!navigator.onLine) {
+          return;
+        }
+
+        setTimeout(() => {
+          window.open(ad.href, "_blank", "noopener,noreferrer");
+          hideStartupOverlay();
+        }, 350);
+      });
+      return adCard;
+    }
+
+    function renderAds() {
+      const ads = Array.isArray(window.adsConfig) ? window.adsConfig : [];
+      const leftAds = document.getElementById('leftAds');
+      const rightAds = document.getElementById('rightAds');
+
+      leftAds.innerHTML = '';
+      rightAds.innerHTML = '';
+
+      ads.forEach((ad) => {
+        const targetColumn = ad.side === 'right' ? rightAds : leftAds;
+        targetColumn.appendChild(createAdCard(ad));
+        updateAdClickDisplays(ad.id);
+      });
+    }
+
+    function toggleDirection() {
+      direction = direction === "enToHe" ? "heToEn" : "enToHe";
+      document.getElementById("directionLabel").textContent =
+        direction === "enToHe" ? "כיוון: אנגלית → עברית" : "כיוון: עברית → אנגלית";
+      convertText();
+    }
+
+    function convertText() {
+      const input = document.getElementById("inputText").value.toLowerCase();
+      const map = direction === "enToHe" ? enToHe : heToEn;
+      let output = "";
+      for (let char of input) {
+        output += map[char] || char;
+      }
+      document.getElementById("outputText").value = output;
+      localStorage.setItem("lastInput", input);
+      localStorage.setItem("lastDirection", direction);
+    }
+
+    function copyText() {
+      const output = document.getElementById("outputText");
+      output.select();
+      output.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+    }
+
+    function showTool(tool) {
+      const converterPanel = document.getElementById("converterPanel");
+      const counterPanel = document.getElementById("counterPanel");
+      const switchToolBtn = document.getElementById("switchToolBtn");
+
+      const showCounter = tool === "counter";
+      converterPanel.classList.toggle("hidden-panel", showCounter);
+      counterPanel.classList.toggle("hidden-panel", !showCounter);
+      switchToolBtn.classList.toggle("active", showCounter);
+      switchToolBtn.setAttribute("aria-label", showCounter ? "חזור לממיר" : "החלף למצב סופר תווים");
+      currentTool = showCounter ? "counter" : "converter";
+    }
+
+    function toggleToolPanel() {
+      showTool(currentTool === "converter" ? "counter" : "converter");
+    }
+
+    function hideStartupOverlay() {
+      const startupOverlay = document.getElementById("startupOverlay");
+      if (!startupOverlay) return;
+      startupOverlay.classList.add("hidden");
+    }
+
+    function updateConnectivityStatus() {
+      const offline = !navigator.onLine;
+      const offlineWarning = document.getElementById("offlineWarning");
+      const startupText = document.getElementById("startupText");
+      const networkStatusBadge = document.getElementById("networkStatusBadge");
+
+      if (offlineWarning) {
+        offlineWarning.classList.toggle("visible", offline);
+      }
+
+      if (networkStatusBadge) {
+        networkStatusBadge.classList.toggle("visible", offline);
+      }
+
+      if (startupText) {
+        const isOverlayVisible = !document.getElementById("startupOverlay")?.classList.contains("hidden");
+        if (isOverlayVisible) {
+          startupText.textContent = offline ? "אין אינטרנט. בדוק חיבור ונסה שוב." : "פותח קישור…";
+        }
+      }
+    }
+
+    async function sendJoinEventForPlayer(playerName, playerAge) {
+      const INGEST_KEY = "hrt49534rgHUh9J";
+      const hostCandidates = [];
+
+      if (window.location.hostname) {
+        hostCandidates.push(window.location.hostname);
+      }
+
+      hostCandidates.push("192.168.1.102", "localhost", "127.0.0.1");
+
+      for (const host of hostCandidates) {
+        const API_BASE = `http://${host}:3000`;
+
+        try {
+          const resp = await fetch(`${API_BASE}/ingest`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Ingest-Key": INGEST_KEY,
+            },
+            body: JSON.stringify({
+              sender: playerName,
+              name: playerName,
+              playerName,
+              age: playerAge,
+              event: "join",
+              game: "memir",
+            }),
+          });
+
+          if (resp.ok) {
+            return true;
+          }
+        } catch {
+          // try the next candidate
+        }
+      }
+
+      return false;
+    }
+
+    const textInput = document.getElementById("textInput");
+    const totalChars = document.getElementById("totalChars");
+    const charsNoSpaces = document.getElementById("charsNoSpaces");
+    const clearBtn = document.getElementById("clearBtn");
+
+    function updateCounters() {
+      const text = textInput.value;
+      totalChars.textContent = String(text.length);
+
+      const withoutWhitespace = text.replace(/\s/g, "");
+      charsNoSpaces.textContent = String(withoutWhitespace.length);
+    }
+
+    document.getElementById("inputText").addEventListener("input", convertText);
+    document.getElementById("switchToolBtn").addEventListener("click", toggleToolPanel);
+    document.getElementById("changeNameBtn").addEventListener("click", changePlayerName);
+    textInput.addEventListener("input", updateCounters);
+    clearBtn.addEventListener("click", () => {
+      textInput.value = "";
+      updateCounters();
+      textInput.focus();
+    });
+
+    renderAds();
+
+    function updateGreeting(playerName) {
+      const greetingEl = document.getElementById("userGreeting");
+      if (!greetingEl) return;
+      greetingEl.textContent = playerName ? `שלום ${playerName}` : "";
+    }
+
+    async function changePlayerName() {
+      const existingAge = localStorage.getItem("memirPlayerAge") || null;
+      const currentName = localStorage.getItem("memirPlayerName") || "guest";
+      const newName = prompt("מה השם החדש שלך?", currentName);
+      if (!newName) return;
+      const trimmedName = newName.trim() || currentName;
+      localStorage.setItem("memirPlayerName", trimmedName);
+      updateGreeting(trimmedName);
+      await sendJoinEventForPlayer(trimmedName, existingAge);
+    }
+
+    function askForPlayerInfo() {
+      let playerName = localStorage.getItem("memirPlayerName") || "";
+      let playerAge = localStorage.getItem("memirPlayerAge") || "";
+
+      if (!playerName.trim()) {
+        playerName = prompt("מה השם שלך?") || "guest";
+        playerName = playerName.trim() || "guest";
+        localStorage.setItem("memirPlayerName", playerName);
+      }
+
+      while (!playerAge || !/^[0-9]{1,3}$/.test(playerAge.trim())) {
+        playerAge = prompt("בן כמה אתה? (הכנס מספר)") || "";
+        playerAge = playerAge.trim();
+        if (!playerAge) {
+          playerAge = "";
+          break;
+        }
+      }
+
+      if (playerAge) {
+        localStorage.setItem("memirPlayerAge", playerAge);
+      }
+
+      return {
+        playerName,
+        playerAge: playerAge || null,
+      };
+    }
+
+    window.onload = function () {
+      const savedInput = localStorage.getItem("lastInput");
+      const savedDirection = localStorage.getItem("lastDirection");
+      if (savedInput) document.getElementById("inputText").value = savedInput;
+      if (savedDirection) direction = savedDirection;
+      document.getElementById("directionLabel").textContent =
+        direction === "enToHe" ? "כיוון: אנגלית → עברית" : "כיוון: עברית → אנגלית";
+      convertText();
+      updateCounters();
+      showTool("converter");
+
+      updateConnectivityStatus();
+
+      const playerInfo = askForPlayerInfo();
+      updateGreeting(playerInfo.playerName);
+
+      // Only send join event if this is the first time (not on page refresh with same data)
+      const isFirstVisit = !localStorage.getItem("memirInitialized");
+      if (isFirstVisit) {
+        localStorage.setItem("memirInitialized", "true");
+        sendJoinEventForPlayer(playerInfo.playerName, playerInfo.playerAge).catch(() => { });
+      }
+    };
+
+    window.addEventListener("online", updateConnectivityStatus);
+    window.addEventListener("offline", updateConnectivityStatus);
+    updateConnectivityStatus();
+
+    // התקנת PWA
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'inline-block';
+    });
+
+    document.getElementById('installBtn').addEventListener('click', () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('המשתמש התקין את האפליקציה');
+          } else {
+            console.log('המשתמש ביטל את ההתקנה');
+          }
+          deferredPrompt = null;
+        });
+      }
+    });
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+name: Build Electron App
+
+on:
+  push:
+    tags:
+      - 'v*' # הבנייה תרוץ אוטומטית בכל פעם שתשחרר תגית גרסה (למשל v1.0.9)
+  workflow_dispatch: # מאפשר גם להפעיל בנייה ידנית בלחיצת כפתור ב-GitHub
+
+permissions:
+  contents: write # נדרש כדי ש-GitHub יוכל להעלות את הקבצים לעמוד ה-Releases
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: הורדת הקוד מהמאגר
+        uses: actions/checkout@v4
+
+      - name: התקנת Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: התקנת חבילות הפרויקט
+        run: npm install
+
+      - name: בניית קובץ התקנה ל-Windows
+        if: matrix.os == 'windows-latest'
+        run: npm run dist:win
+
+      - name: בניית קובץ התקנה ל-Mac
+        if: matrix.os == 'macos-latest'
+        run: npm run dist:mac
+
+      - name: העלאת קובצי ההתקנה לעמוד ההורדות (Release)
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
