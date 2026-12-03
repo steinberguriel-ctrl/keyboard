@@ -32,11 +32,11 @@ jobs:
 
       - name: בניית קובץ התקנה ל-Windows
         if: matrix.os == 'windows-latest'
-        run: npm run dist:win
+        run: npm run dist:win -- --publish never
 
       - name: בניית קובץ התקנה ל-Mac
         if: matrix.os == 'macos-latest'
-        run: npm run dist:mac
+        run: npm run dist:mac -- --publish never
 
       - name: העלאת קובצי ההתקנה לעמוד ההורדות (Release)
         uses: softprops/action-gh-release@v2
