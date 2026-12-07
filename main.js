@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 // גרסה נוכחית של המשחק
-const CURRENT_VERSION = "1.0.8";
+const CURRENT_VERSION = "1.0.9";
 
 let updateWindow = null;
 

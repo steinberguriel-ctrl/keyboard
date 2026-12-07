@@ -63,3 +63,7 @@ Code signing for this project is supported by the [SignPath Foundation](https://
 ## License
 
 See [`LICENSE`](LICENSE).
+
+## Trademarks & Assets
+
+While the source code of this project is licensed under the MIT License, the **KeyConvert** name, logo, and custom visual assets (`assets/` or `icon.*`) are not covered by the MIT License and remain the exclusive property of the author.
