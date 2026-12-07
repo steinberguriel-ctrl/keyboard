@@ -1,6 +1,6 @@
 {
   "name": "memir",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "",
   "main": "main.js",
   "scripts": {
@@ -24,6 +24,7 @@
   "build": {
     "appId": "com.agame.app",
     "productName": "AGAME",
+    "artifactName": "${productName}-Setup-${os}-${arch}.${ext}",
     "asar": false,
     "npmRebuild": false,
     "icon": "./icon-512.png",
