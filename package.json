@@ -1,7 +1,7 @@
 {
   "name": "memir",
   "version": "1.0.10",
-  "description": "",
+  "description": "Hebrew-English keyboard layout converter desktop app",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -12,8 +12,8 @@
     "test": "jest"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Uriel Steinberg",
+  "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
     "electron": "^41.2.0",
@@ -25,7 +25,7 @@
     "appId": "com.agame.app",
     "productName": "AGAME",
     "artifactName": "${productName}-Setup-${os}-${arch}.${ext}",
-    "asar": false,
+    "asar": true,
     "npmRebuild": false,
     "icon": "./icon-512.png",
     "win": {
@@ -62,7 +62,8 @@
         "AppImage",
         "deb"
       ],
-      "category": "Game"
+      "category": "Game",
+      "maintainer": "Uriel Steinberg <steinberguriel-ctrl@users.noreply.github.com>"
     }
   }
 }

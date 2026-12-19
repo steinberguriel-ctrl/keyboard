@@ -4,8 +4,8 @@ const { execFile } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-// גרסה נוכחית של המשחק
-const CURRENT_VERSION = "1.0.9";
+// גרסה נוכחית (מ-package.json דרך Electron)
+const CURRENT_VERSION = app.getVersion();
 
 let updateWindow = null;
 
@@ -36,8 +36,8 @@ function showUpdateWindow(message) {
             frame: true,
             alwaysOnTop: true,
             webPreferences: {
-                nodeIntegration: true,
-                contextIsolation: false
+                nodeIntegration: false,
+                contextIsolation: true
             }
         });
 
@@ -54,7 +54,7 @@ function showUpdateWindow(message) {
 
 // בדיקת עדכון
 function checkForUpdates() {
-    https.get("https://raw.githubusercontent.com/steinberguriel-ctrl/not-no/main/version.json", res => {
+    https.get("https://raw.githubusercontent.com/steinberguriel-ctrl/keyboard/main/version.json", res => {
         let data = "";
         res.on("data", chunk => data += chunk);
         res.on("end", () => {
@@ -77,12 +77,27 @@ function checkForUpdates() {
 
 // הורדת העדכון
 function downloadUpdate(version) {
+    if (!/^\d+\.\d+\.\d+$/.test(version)) {
+        console.error("גרסת עדכון לא תקינה:", version);
+        return;
+    }
     showUpdateWindow("מוריד עדכון…");
 
     const file = fs.createWriteStream("update.exe");
-    const url = `https://github.com/steinberguriel-ctrl/not-no/releases/download/v${version}/AGAME.Setup.${version}.exe`;
+    const url = `https://github.com/steinberguriel-ctrl/keyboard/releases/download/v${version}/AGAME-Setup-win-x64.exe`;
 
-    https.get(url, res => {
+    const request = (target, redirectsLeft) => https.get(target, res => {
+        // GitHub release downloads redirect to a signed URL
+        if ([301, 302, 307, 308].includes(res.statusCode) && res.headers.location && redirectsLeft > 0) {
+            res.resume();
+            request(res.headers.location, redirectsLeft - 1);
+            return;
+        }
+        if (res.statusCode !== 200) {
+            console.error("הורדת העדכון נכשלה:", res.statusCode);
+            file.close();
+            return;
+        }
         res.pipe(file);
 
         file.on("finish", () => {
@@ -91,7 +106,11 @@ function downloadUpdate(version) {
                 installUpdate();
             });
         });
+    }).on("error", err => {
+        console.error("שגיאת רשת בהורדת עדכון:", err.message);
+        file.close();
     });
+    request(url, 5);
 }
 
 // התקנת העדכון
