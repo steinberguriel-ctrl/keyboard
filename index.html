@@ -331,6 +331,17 @@
       .page-layout {
         flex-direction: column;
         align-items: stretch;
+        padding-top: 16px;
+        min-height: auto;
+      }
+
+      /* Converter first on narrow windows; ads below it, not above. */
+      .container {
+        order: -1;
+      }
+
+      .ad-card img {
+        height: 80px;
       }
 
       .side-ads {
@@ -545,6 +556,13 @@
     }
 
     function toggleDirection() {
+      // Move the converted result into the input so switching direction
+      // converts it back instead of re-converting the original text.
+      const inputEl = document.getElementById("inputText");
+      const outputEl = document.getElementById("outputText");
+      if (outputEl.value) {
+        inputEl.value = outputEl.value;
+      }
       direction = direction === "enToHe" ? "heToEn" : "enToHe";
       document.getElementById("directionLabel").textContent =
         direction === "enToHe" ? "כיוון: אנגלית → עברית" : "כיוון: עברית → אנגלית";
