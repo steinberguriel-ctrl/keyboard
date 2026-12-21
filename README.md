@@ -7,7 +7,7 @@ Typed a whole sentence in Hebrew while your keyboard was still set to English, a
 **Try it in your browser:** https://steinberguriel-ctrl.github.io/keyboard/
 **Website:** https://memir.legendswantedgame.com/
 
-> Screenshot/GIF coming soon: `akuo` → `שלום`.
+![KeyConvert demo: akuo kfuko becomes שלום לכולם](docs/keyconvert-demo.svg)
 
 ## Features
 
