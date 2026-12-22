@@ -633,46 +633,6 @@
       }
     }
 
-    async function sendJoinEventForPlayer(playerName, playerAge) {
-      const INGEST_KEY = "hrt49534rgHUh9J";
-      const hostCandidates = [];
-
-      if (window.location.hostname) {
-        hostCandidates.push(window.location.hostname);
-      }
-
-      hostCandidates.push("192.168.1.102", "localhost", "127.0.0.1");
-
-      for (const host of hostCandidates) {
-        const API_BASE = `http://${host}:3000`;
-
-        try {
-          const resp = await fetch(`${API_BASE}/ingest`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "X-Ingest-Key": INGEST_KEY,
-            },
-            body: JSON.stringify({
-              sender: playerName,
-              name: playerName,
-              playerName,
-              age: playerAge,
-              event: "join",
-              game: "memir",
-            }),
-          });
-
-          if (resp.ok) {
-            return true;
-          }
-        } catch {
-          // try the next candidate
-        }
-      }
-
-      return false;
-    }
 
     const textInput = document.getElementById("textInput");
     const totalChars = document.getElementById("totalChars");
@@ -705,44 +665,25 @@
       greetingEl.textContent = playerName ? `שלום ${playerName}` : "";
     }
 
-    async function changePlayerName() {
-      const existingAge = localStorage.getItem("memirPlayerAge") || null;
+    function changePlayerName() {
       const currentName = localStorage.getItem("memirPlayerName") || "guest";
       const newName = prompt("מה השם החדש שלך?", currentName);
       if (!newName) return;
       const trimmedName = newName.trim() || currentName;
       localStorage.setItem("memirPlayerName", trimmedName);
       updateGreeting(trimmedName);
-      await sendJoinEventForPlayer(trimmedName, existingAge);
     }
 
-    function askForPlayerInfo() {
+    // השם נשמר רק במכשיר, לברכת "שלום". לא שואלים גיל ולא שולחים שם לשום שרת.
+    function askForPlayerName() {
+      localStorage.removeItem("memirPlayerAge");
       let playerName = localStorage.getItem("memirPlayerName") || "";
-      let playerAge = localStorage.getItem("memirPlayerAge") || "";
-
       if (!playerName.trim()) {
         playerName = prompt("מה השם שלך?") || "guest";
         playerName = playerName.trim() || "guest";
         localStorage.setItem("memirPlayerName", playerName);
       }
-
-      while (!playerAge || !/^[0-9]{1,3}$/.test(playerAge.trim())) {
-        playerAge = prompt("בן כמה אתה? (הכנס מספר)") || "";
-        playerAge = playerAge.trim();
-        if (!playerAge) {
-          playerAge = "";
-          break;
-        }
-      }
-
-      if (playerAge) {
-        localStorage.setItem("memirPlayerAge", playerAge);
-      }
-
-      return {
-        playerName,
-        playerAge: playerAge || null,
-      };
+      return playerName;
     }
 
     window.onload = function () {
@@ -758,15 +699,7 @@
 
       updateConnectivityStatus();
 
-      const playerInfo = askForPlayerInfo();
-      updateGreeting(playerInfo.playerName);
-
-      // Only send join event if this is the first time (not on page refresh with same data)
-      const isFirstVisit = !localStorage.getItem("memirInitialized");
-      if (isFirstVisit) {
-        localStorage.setItem("memirInitialized", "true");
-        sendJoinEventForPlayer(playerInfo.playerName, playerInfo.playerAge).catch(() => { });
-      }
+      updateGreeting(askForPlayerName());
     };
 
     window.addEventListener("online", updateConnectivityStatus);

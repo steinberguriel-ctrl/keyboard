@@ -15,6 +15,7 @@ Typed a whole sentence in Hebrew while your keyboard was still set to English, a
 - Switch direction with one click; the converted text moves into the input so you can convert back.
 - Count total characters and characters excluding whitespace.
 - Desktop app for Windows, macOS, and Linux (Electron), plus a web version.
+- Update popup: when a new version is released, the app shows its version number and asks before downloading.
 
 ## Download and install
 
@@ -64,9 +65,11 @@ git push origin v1.0.11
 
 Please read this before installing: the app is **not** 100% offline.
 
-- On first setup (or when the player profile is updated), the app asks for a display name and age, stores them locally on your device, and sends those two profile details once to the author's private analytics endpoint, only to understand basic user demographics and active installations.
+- On first launch, the desktop app sends one anonymous activation count (app version and operating system only) to `stats.legendswantedgame.com`, so the author can see how many installations are active. No name, age, IP address or user identifier is stored.
+- The display name you enter for the greeting is stored only on your device and is never sent anywhere. The app does not ask for your age.
+- On startup, the app checks GitHub for a newer release and shows a popup with the new version number. Nothing is downloaded or installed without your approval in that popup.
 - Text you type or convert in the app is **not** collected, logged, or transmitted. Conversion happens locally.
-- Profile details are never sold, shared with third parties, or used for advertising.
+- The anonymous activation totals are never sold, shared with third parties, or used for advertising.
 
 For details, see the [Privacy Policy](PRIVACY.md).
 
@@ -103,6 +106,7 @@ While the source code of this project is licensed under the MIT License, the **K
 - החלפת כיוון בלחיצה אחת; הטקסט המומר עובר לשדה הקלט כדי שאפשר יהיה להמיר חזרה.
 - ספירת תווים, עם ובלי רווחים.
 - אפליקציה ל-Windows, macOS ו-Linux, וגם גרסת ווב.
+- הודעת עדכון: כשיוצאת גרסה חדשה, האפליקציה מציגה את מספר הגרסה ושואלת לפני הורדה.
 
 ## הורדה והתקנה
 
@@ -116,9 +120,11 @@ While the source code of this project is licensed under the MIT License, the **K
 
 חשוב לדעת לפני ההתקנה: האפליקציה **לא** עובדת 100% בלי אינטרנט.
 
-- בהפעלה ראשונה (או בעדכון פרופיל) האפליקציה מבקשת שם תצוגה וגיל, שומרת אותם במכשיר, ושולחת את שני הפרטים האלה פעם אחת לשרת אנליטיקס פרטי של המחבר, רק כדי להבין מי משתמש באפליקציה וכמה התקנות פעילות יש.
+- בהפעלה ראשונה, אפליקציית המחשב שולחת ספירת הפעלה אנונימית אחת (רק גרסה ומערכת הפעלה) ל-`stats.legendswantedgame.com`, כדי שהמחבר יראה כמה התקנות פעילות יש. לא נשמרים שם, גיל, כתובת IP או מזהה משתמש.
+- שם התצוגה שמזינים לברכה נשמר רק במכשיר ולא נשלח לשום מקום. האפליקציה לא מבקשת גיל.
+- בהפעלה, האפליקציה בודקת ב-GitHub אם יצאה גרסה חדשה ומציגה הודעה קופצת עם מספר הגרסה. שום דבר לא מורד ולא מותקן בלי אישור שלכם בהודעה הזאת.
 - הטקסט שאתם מקלידים או ממירים **לא** נאסף, לא נשמר ולא נשלח. ההמרה נעשית במכשיר.
-- פרטי הפרופיל לא נמכרים, לא משותפים עם צד שלישי ולא משמשים לפרסום.
+- סכומי ההפעלות האנונימיים לא נמכרים, לא משותפים עם צד שלישי ולא משמשים לפרסום.
 
 לפרטים: [מדיניות הפרטיות](PRIVACY.md).
 
